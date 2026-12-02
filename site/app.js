@@ -1,0 +1,338 @@
+"use strict";
+
+const $ = (selector) => document.querySelector(selector);
+const views = { catalog: "Fragrance catalog", watchlist: "Your watchlist", history: "Stock history" };
+const pageSize = 16;
+const watchKey = "montagne-stock-watchlist";
+const noticeKey = "montagne-browser-alerts";
+
+function readPreference(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Continue to work in memory if this browser blocks local storage.
+  }
+}
+
+const storedWatchlist = readPreference(watchKey, []);
+const watched = new Set(Array.isArray(storedWatchlist) ? storedWatchlist : []);
+let alerts = readPreference(noticeKey, false);
+let snapshot = null;
+let stockFilter = "all";
+let view = "catalog";
+let limit = pageSize;
+let loading = false;
+const results = $("#results");
+const dateFormat = new Intl.DateTimeFormat(undefined, {
+  month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
+});
+
+function titleCase(value) {
+  if (value !== value.toUpperCase()) return value;
+  return value.toLocaleLowerCase().replace(/(^|[\s(/-])(\p{L}+)/gu, (_, prefix, word) => {
+    if (["bdk", "edp", "lv", "mfk", "ysl", "xxv"].includes(word)) return prefix + word.toUpperCase();
+    return prefix + word[0].toLocaleUpperCase() + word.slice(1);
+  });
+}
+
+function normalized(term) {
+  return term.toLocaleLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
+
+function shopLink(url) {
+  const target = new URL(url);
+  if (target.origin !== "https://www.montagneparfums.com" || !target.pathname.startsWith("/fragrance/")) {
+    throw new Error("Invalid storefront link");
+  }
+  return target.href;
+}
+
+function setBadge(badge, available, timeline = false) {
+  badge.textContent = available ? (timeline ? "Restocked" : "In stock") : "Sold out";
+  badge.classList.toggle("available", available);
+}
+
+function renderOverview() {
+  if (!snapshot) return;
+  const total = snapshot.products.length;
+  const available = snapshot.products.filter((product) => product.available).length;
+  const checked = new Date(snapshot.checked_at);
+  const age = Math.max(0, Math.floor((Date.now() - checked.getTime()) / 60000));
+  const stale = age >= 75;
+  $("#in-stock").textContent = available;
+  $("#sold-out").textContent = total - available;
+  $("#total").textContent = total;
+  $("#meter-fill").style.width = `${(available / total) * 100}%`;
+  $("#signal-label").textContent = stale ? "Older snapshot" : "Snapshot ready";
+  $(".signal").classList.toggle("stale", stale);
+  $("#checked").textContent = `Last checked ${dateFormat.format(checked)}`;
+}
+
+function renderEmpty(message) {
+  const empty = document.createElement("p");
+  empty.className = "empty";
+  empty.textContent = message;
+  results.append(empty);
+}
+
+function updateWatchButton(button, id, name) {
+  const saved = watched.has(id);
+  button.setAttribute("aria-pressed", String(saved));
+  button.setAttribute("aria-label", `Watch ${name}`);
+  button.title = saved ? "Remove from watchlist" : "Add to watchlist";
+  button.firstElementChild.textContent = saved ? "★" : "☆";
+}
+
+function productCard(product) {
+  const card = $("#product-template").content.cloneNode(true);
+  const name = titleCase(product.name);
+  const url = shopLink(product.url);
+  const link = card.querySelector(".product-link");
+  const imageLink = card.querySelector(".product-image");
+  const image = imageLink.querySelector("img");
+  const inspiration = card.querySelector(".inspiration");
+  link.href = url;
+  link.textContent = name;
+  imageLink.href = url;
+  imageLink.setAttribute("aria-label", `View ${name} at Montagne`);
+  if (product.image) {
+    const source = new URL(product.image);
+    if (source.origin === "https://images.squarespace-cdn.com") {
+      source.searchParams.set("format", "300w");
+      image.src = source.href;
+      image.addEventListener("error", () => { image.hidden = true; });
+    }
+  }
+  image.hidden = !image.hasAttribute("src");
+  card.querySelector(".price").textContent = product.price;
+  inspiration.textContent = product.inspired_by ? `Inspired by ${titleCase(product.inspired_by)}` : "";
+  inspiration.hidden = !product.inspired_by;
+  setBadge(card.querySelector(".badge"), product.available);
+  const button = card.querySelector(".watch");
+  button.dataset.productId = product.id;
+  updateWatchButton(button, product.id, name);
+  button.addEventListener("click", () => {
+    if (watched.has(product.id)) watched.delete(product.id);
+    else watched.add(product.id);
+    savePreference(watchKey, Array.from(watched));
+    if (view === "watchlist") {
+      const nearby = Array.from(results.querySelectorAll(".watch"));
+      const next = nearby[nearby.indexOf(button) + 1] || nearby[nearby.indexOf(button) - 1];
+      renderResults();
+      if (next) {
+        results.querySelector(`[data-product-id="${CSS.escape(next.dataset.productId)}"]`)?.focus();
+      } else {
+        $("#search").focus();
+      }
+    } else {
+      updateWatchButton(button, product.id, name);
+      $("#watch-count").textContent = watched.size;
+    }
+  });
+  return card;
+}
+
+function renderProducts(products) {
+  const terms = normalized($("#search").value.trim()).split(/\s+/).filter(Boolean);
+  const formatPrice = (price) => Number(price.replace(/[^\d.]/g, ""));
+  const compareName = (first, second) => first.name.localeCompare(second.name);
+  const sorted = {
+    availability: (first, second) => Number(second.available) - Number(first.available) || compareName(first, second),
+    name: compareName,
+    price: (first, second) => formatPrice(first.price) - formatPrice(second.price) || compareName(first, second),
+  };
+  const matching = products.filter((product) =>
+    (view !== "watchlist" || watched.has(product.id)) &&
+    (stockFilter === "all" || product.available === (stockFilter === "available")) &&
+    terms.every((term) => normalized(product.title).includes(term))
+  ).sort(sorted[$("#sort").value]);
+  if (!matching.length) {
+    renderEmpty(view === "watchlist" && !watched.size
+      ? "Your watchlist is empty. Use the star on a catalog card to save a fragrance."
+      : "No fragrances match these filters.");
+  }
+  results.append(...matching.slice(0, limit).map(productCard));
+  return matching.length;
+}
+
+function renderHistory(events) {
+  const matching = events.filter((event) => !$("#only-watched").checked || watched.has(event.id));
+  if (!matching.length) {
+    renderEmpty($("#only-watched").checked
+      ? "No stock changes recorded for your watchlist yet."
+      : "No stock changes recorded yet. Check back after the tracker observes a restock or sellout.");
+    return 0;
+  }
+  const list = document.createElement("ul");
+  for (const event of matching.slice(0, limit)) {
+    const row = document.createElement("li");
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    setBadge(badge, event.available, true);
+    const link = document.createElement("a");
+    link.href = shopLink(event.url);
+    link.textContent = titleCase(event.name);
+    link.target = "_blank";
+    link.rel = "noopener";
+    const time = document.createElement("time");
+    time.dateTime = event.at;
+    time.textContent = dateFormat.format(new Date(event.at));
+    row.append(badge, link, time);
+    list.append(row);
+  }
+  results.append(list);
+  return matching.length;
+}
+
+function renderResults() {
+  const focused = document.activeElement?.dataset.productId;
+  $("#watch-count").textContent = watched.size;
+  results.replaceChildren();
+  results.classList.toggle("timeline", view === "history");
+  $("#show-more").hidden = true;
+  $("#result-count").textContent = "";
+  if (!snapshot) {
+    renderEmpty("The catalog will appear after the first successful stock check.");
+    return;
+  }
+  const history = view === "history";
+  const count = history ? renderHistory(snapshot.events) : renderProducts(snapshot.products);
+  const noun = history ? "stock change" : "fragrance";
+  $("#result-count").textContent = count > limit
+    ? `Showing ${limit} of ${count} ${noun}s`
+    : `${count} ${noun}${count === 1 ? "" : "s"}`;
+  $("#show-more").hidden = count <= limit;
+  if (focused) results.querySelector(`[data-product-id="${CSS.escape(focused)}"]`)?.focus();
+}
+
+function syncAlertsButton() {
+  const supported = "Notification" in window;
+  $("#notifications").hidden = view !== "watchlist" || !supported;
+  $("#notifications").textContent = alerts && supported && Notification.permission === "granted"
+    ? "Turn off browser alerts" : "Enable browser alerts";
+}
+
+function changeView() {
+  view = Object.hasOwn(views, location.hash.slice(1)) ? location.hash.slice(1) : "catalog";
+  limit = pageSize;
+  stockFilter = "all";
+  $("#search").value = "";
+  for (const tab of document.querySelectorAll("[data-view]")) {
+    if (tab.dataset.view === view) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+  for (const filter of document.querySelectorAll("[data-stock]")) {
+    filter.setAttribute("aria-pressed", String(filter.dataset.stock === "all"));
+  }
+  $("#collection-title").textContent = views[view];
+  $("#catalog-tools").hidden = view === "history";
+  $("#history-tools").hidden = view !== "history";
+  $("#notification-status").hidden = true;
+  syncAlertsButton();
+  renderResults();
+}
+
+function notifyRestocks(next) {
+  if (!snapshot || !alerts || !("Notification" in window) || Notification.permission !== "granted") return;
+  for (const event of next.events) {
+    if (!event.available || !watched.has(event.id) || new Date(event.at) <= new Date(snapshot.checked_at)) continue;
+    try {
+      const notification = new Notification(`${titleCase(event.name)} is back in stock`, {
+        body: "View the fragrance at Montagne Parfums.",
+        tag: `montagne-${event.id}-${event.at}`,
+      });
+      notification.onclick = () => {
+        window.open(shopLink(event.url), "_blank", "noopener");
+        notification.close();
+      };
+    } catch {
+      // Some mobile browsers require a service worker to show notifications.
+      return;
+    }
+  }
+}
+
+async function readSnapshot() {
+  if (loading) return;
+  loading = true;
+  const notice = $("#data-notice");
+  try {
+    const response = await fetch("stock.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Snapshot HTTP ${response.status}`);
+    const next = await response.json();
+    if (!next.products?.length || !Array.isArray(next.events) || !Number.isFinite(Date.parse(next.checked_at))) {
+      throw new Error("Invalid snapshot");
+    }
+    const changed = !snapshot || next.checked_at !== snapshot.checked_at;
+    if (changed) {
+      notifyRestocks(next);
+      snapshot = next;
+      renderResults();
+    }
+    renderOverview();
+    notice.hidden = true;
+  } catch {
+    notice.textContent = snapshot
+      ? "Couldn’t load a newer snapshot. Showing the last successful check."
+      : "The stock snapshot is unavailable. The dashboard will try again shortly.";
+    notice.hidden = false;
+    if (!snapshot) $("#signal-label").textContent = "Unavailable";
+  } finally {
+    loading = false;
+  }
+}
+
+for (const filter of document.querySelectorAll("[data-stock]")) {
+  filter.addEventListener("click", () => {
+    stockFilter = filter.dataset.stock;
+    document.querySelector("[data-stock][aria-pressed=true]").setAttribute("aria-pressed", "false");
+    filter.setAttribute("aria-pressed", "true");
+    limit = pageSize;
+    renderResults();
+  });
+}
+for (const field of ["#search", "#sort", "#only-watched"]) {
+  $(field).addEventListener(field === "#search" ? "input" : "change", () => {
+    limit = pageSize;
+    renderResults();
+  });
+}
+$("#show-more").addEventListener("click", () => {
+  const nextIndex = limit;
+  limit += pageSize;
+  renderResults();
+  results.querySelectorAll(view === "history" ? "li a" : ".product-link")[nextIndex]?.focus();
+});
+$("#notifications").addEventListener("click", async () => {
+  const status = $("#notification-status");
+  try {
+    if (alerts && Notification.permission === "granted") {
+      alerts = false;
+      status.textContent = "Browser alerts are off.";
+    } else {
+      alerts = await Notification.requestPermission() === "granted";
+      status.textContent = alerts
+        ? "You’ll get restock alerts for saved fragrances while this dashboard is open."
+        : "Allow notifications for this site in your browser to receive restock alerts.";
+    }
+    savePreference(noticeKey, alerts);
+    syncAlertsButton();
+  } catch {
+    status.textContent = "This browser couldn’t enable alerts.";
+  }
+  status.hidden = false;
+});
+
+window.addEventListener("hashchange", changeView);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) readSnapshot(); });
+changeView();
+readSnapshot();
+setInterval(readSnapshot, 30000);

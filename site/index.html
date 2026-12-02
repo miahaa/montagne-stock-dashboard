@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal stock and restock tracker for Montagne Parfums.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5f3ec">
+  <title>Stockroom · Montagne Parfums</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#catalog"><span class="brand-mark" aria-hidden="true"></span>Stockroom</a>
+      <nav aria-label="Views">
+        <a href="#catalog" data-view="catalog">Catalog</a>
+        <a href="#watchlist" data-view="watchlist">Watchlist <span id="watch-count">0</span></a>
+        <a href="#history" data-view="history">Restocks</a>
+      </nav>
+      <a class="store-link" href="https://www.montagneparfums.com/fragrance" target="_blank" rel="noopener">
+        Official store <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Montagne<br>stock watch<span>.</span></h1>
+        <p>See what’s in stock, save the fragrances you’re after, and catch their next restock.</p>
+      </div>
+      <aside class="overview" aria-label="Catalog overview">
+        <div class="overview-title">
+          Catalog overview
+          <span class="signal"><span></span><span id="signal-label">Checking</span></span>
+        </div>
+        <dl class="stats">
+          <div><dd id="in-stock">—</dd><dt>In stock</dt></div>
+          <div><dd id="sold-out">—</dd><dt>Sold out</dt></div>
+          <div><dd id="total">—</dd><dt>Tracked</dt></div>
+        </dl>
+        <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+        <p id="checked" class="checked">Loading storefront snapshot…</p>
+      </aside>
+    </section>
+
+    <p id="data-notice" class="notice" role="status" hidden></p>
+
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <h2 id="collection-title">Fragrance catalog</h2>
+        <button id="notifications" class="outline" type="button" hidden>Enable browser alerts</button>
+      </div>
+      <p id="notification-status" class="status-text" role="status" hidden></p>
+      <div id="catalog-tools" class="catalog-tools">
+        <div class="search">
+          <label class="sr-only" for="search">Search fragrances</label>
+          <input id="search" type="search" placeholder="Search a fragrance or inspiration">
+        </div>
+        <div class="filters" role="group" aria-label="Stock status">
+          <button type="button" data-stock="all" aria-pressed="true">All</button>
+          <button type="button" data-stock="available" aria-pressed="false">In stock</button>
+          <button type="button" data-stock="sold" aria-pressed="false">Sold out</button>
+        </div>
+        <div class="sort">
+          <label for="sort">Sort</label>
+          <select id="sort">
+            <option value="availability">Availability</option>
+            <option value="name">Name A–Z</option>
+            <option value="price">Lowest price</option>
+          </select>
+        </div>
+      </div>
+      <div id="history-tools" class="history-tools" hidden>
+        <label><input id="only-watched" type="checkbox"> Watchlist only</label>
+      </div>
+      <p id="result-count" class="result-count" role="status"></p>
+      <div id="results" class="products"></div>
+      <button id="show-more" class="outline more" type="button" hidden>Show more</button>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>Independent tracker for Montagne Parfums.</span>
+    <a href="https://www.montagneparfums.com/fragrance" target="_blank" rel="noopener">Availability from Montagne’s storefront <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <template id="product-template">
+    <article class="product">
+      <a class="product-image" target="_blank" rel="noopener"><img alt="" loading="lazy" width="300" height="300"></a>
+      <button class="watch" type="button" aria-pressed="false"><span aria-hidden="true">☆</span></button>
+      <div class="product-info">
+        <div class="product-meta"><span class="badge"></span><span class="price"></span></div>
+        <h3><a class="product-link" target="_blank" rel="noopener"></a></h3>
+        <p class="inspiration"></p>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
