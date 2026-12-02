@@ -6,7 +6,9 @@ const views = {
   watchlist: "Your watchlist",
   history: "Stock history",
   rarity: "Hardest to catch",
+  fastest: "Fastest sellouts",
 };
+const rankingViews = new Set(["rarity", "fastest"]);
 const pageSize = 16;
 const watchKey = "montagne-stock-watchlist";
 const noticeKey = "montagne-browser-alerts";
@@ -206,7 +208,7 @@ function renderResults() {
   results.classList.toggle("timeline", view === "history");
   $("#show-more").hidden = true;
   $("#result-count").textContent = "";
-  if (view === "rarity") return;
+  if (rankingViews.has(view)) return;
   if (!snapshot) {
     renderEmpty("The catalog will appear after the first successful stock check.");
     return;
@@ -230,13 +232,13 @@ function syncAlertsButton() {
 
 function changeView() {
   view = Object.hasOwn(views, location.hash.slice(1)) ? location.hash.slice(1) : "catalog";
-  const isRarity = view === "rarity";
-  const restocks = view === "history" || isRarity;
+  const ranking = rankingViews.has(view);
+  const restocks = view === "history" || ranking;
   limit = pageSize;
   stockFilter = "all";
   $("#search").value = "";
   for (const tab of document.querySelectorAll("[data-view]")) {
-    if (tab.dataset.view === (isRarity ? "history" : view)) tab.setAttribute("aria-current", "page");
+    if (tab.dataset.view === (restocks ? "history" : view)) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
   for (const link of document.querySelectorAll("[data-history-view]")) {
@@ -249,10 +251,11 @@ function changeView() {
   $("#collection-title").textContent = views[view];
   $("#catalog-tools").hidden = restocks;
   $("#history-views").hidden = !restocks;
-  $("#rarity-panel").hidden = !isRarity;
+  $("#rarity-panel").hidden = view !== "rarity";
+  $("#fastest-panel").hidden = view !== "fastest";
   $("#history-tools").hidden = view !== "history";
-  $("#result-count").hidden = isRarity;
-  results.hidden = isRarity;
+  $("#result-count").hidden = ranking;
+  results.hidden = ranking;
   $("#notification-status").hidden = true;
   syncAlertsButton();
   renderResults();

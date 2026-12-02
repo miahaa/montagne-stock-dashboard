@@ -76,11 +76,18 @@ nav a[aria-current="page"]::after { content: ""; height: 2px; background: var(--
 .history-views { display: flex; flex-wrap: wrap; gap: 4px; margin: 18px 0 14px; }
 .history-views a { border-radius: 6px; color: var(--green); padding: 7px 11px; font-size: 13px; font-weight: 700; }
 .history-views a[aria-current="page"] { background: var(--green); color: var(--white); }
-.rarity-summary, .rarity-sources { color: var(--muted); font-size: 13px; line-height: 1.5; max-width: 75ch; }
+.rarity-summary, .rarity-sources, .sellout-summary, .sellout-sources { color: var(--muted); font-size: 13px; line-height: 1.5; max-width: 75ch; }
 .rarity-list { columns: 2 220px; column-gap: 28px; margin: 14px 0; padding: 10px 18px 10px 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
 .rarity-list li { break-inside: avoid; padding: 7px 0 7px 3px; font-size: 14px; }
-.rarity-list li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
-.rarity-list a, .rarity-sources a { text-decoration: underline; text-underline-offset: 3px; }
+.rarity-list li::marker, .sellout-list li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rarity-list a, .rarity-sources a, .sellout-list a, .sellout-sources a { text-decoration: underline; text-underline-offset: 3px; }
+.sellout-list { max-width: 720px; margin: 14px 0; padding: 0 14px 0 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.sellout-list li { padding: 10px 0 10px 3px; font-size: 14px; }
+.sellout-list li + li { border-top: 1px solid var(--line); }
+.sellout-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.sellout-entry a { font-weight: 700; }
+.sellout-detail { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.sellout-timing { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .product { background: var(--white); position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; }
