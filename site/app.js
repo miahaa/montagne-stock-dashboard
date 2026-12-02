@@ -30,6 +30,7 @@ let stockFilter = "all";
 let view = "catalog";
 let limit = pageSize;
 let loading = false;
+let phoneAlertsActive = false;
 const results = $("#results");
 const dateFormat = new Intl.DateTimeFormat(undefined, {
   month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
@@ -123,6 +124,7 @@ function productCard(product) {
     if (watched.has(product.id)) watched.delete(product.id);
     else watched.add(product.id);
     savePreference(watchKey, Array.from(watched));
+    document.dispatchEvent(new Event("stockwatch:watchlist"));
     if (view === "watchlist") {
       const nearby = Array.from(results.querySelectorAll(".watch"));
       const next = nearby[nearby.indexOf(button) + 1] || nearby[nearby.indexOf(button) - 1];
@@ -215,7 +217,7 @@ function renderResults() {
 
 function syncAlertsButton() {
   const supported = "Notification" in window;
-  $("#notifications").hidden = view !== "watchlist" || !supported;
+  $("#notifications").hidden = view !== "watchlist" || !supported || phoneAlertsActive;
   $("#notifications").textContent = alerts && supported && Notification.permission === "granted"
     ? "Turn off browser alerts" : "Enable browser alerts";
 }
@@ -241,7 +243,7 @@ function changeView() {
 }
 
 function notifyRestocks(next) {
-  if (!snapshot || !alerts || !("Notification" in window) || Notification.permission !== "granted") return;
+  if (!snapshot || !alerts || phoneAlertsActive || !("Notification" in window) || Notification.permission !== "granted") return;
   for (const event of next.events) {
     if (!event.available || !watched.has(event.id) || new Date(event.at) <= new Date(snapshot.checked_at)) continue;
     try {
@@ -332,6 +334,10 @@ $("#notifications").addEventListener("click", async () => {
 });
 
 window.addEventListener("hashchange", changeView);
+document.addEventListener("stockwatch:phone-alerts", (event) => {
+  phoneAlertsActive = event.detail;
+  syncAlertsButton();
+});
 document.addEventListener("visibilitychange", () => { if (!document.hidden) readSnapshot(); });
 changeView();
 readSnapshot();

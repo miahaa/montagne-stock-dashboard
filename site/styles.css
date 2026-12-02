@@ -94,6 +94,16 @@ nav a[aria-current="page"]::after { content: ""; height: 2px; background: var(--
 .outline:hover, .watch:hover { box-shadow: inset 0 0 0 1px var(--leaf); }
 .more { display: block; margin: 24px auto 0; }
 .status-text { color: var(--muted); font-size: 13px; }
+.phone-alerts { background: #eeeee5; border: 1px solid var(--line); border-radius: 10px; margin-top: 18px; padding: 15px; }
+.phone-alerts h3 { margin: 0 0 5px; font-size: 15px; }
+.phone-help { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.45; }
+.phone-alerts form, .phone-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.phone-alerts form { margin-top: 12px; }
+.phone-actions:has(button:not([hidden])) { margin-top: 12px; }
+.pair-field { font-size: 12px; display: grid; gap: 4px; }
+.pair-field input { min-height: 36px; width: min(100%, 245px); border-radius: 7px; border: 1px solid var(--line); padding: 6px 8px; background: var(--white); }
+.phone-alerts .status-text { margin-bottom: 0; }
+.phone-alerts .status-text:empty { display: none; }
 .empty { grid-column: 1 / -1; padding: 39px 20px; text-align: center; border: 1px dashed #c7cbbd; border-radius: 10px; color: var(--muted); margin: 0; }
 .timeline { display: block; }
 .timeline ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); }

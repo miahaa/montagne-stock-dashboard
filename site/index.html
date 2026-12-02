@@ -8,7 +8,10 @@
   <meta name="theme-color" content="#f5f3ec">
   <title>Stockroom · Montagne Parfums</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <script src="app.js" defer></script>
+  <script src="push.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -54,6 +57,21 @@
         <button id="notifications" class="outline" type="button" hidden>Enable browser alerts</button>
       </div>
       <p id="notification-status" class="status-text" role="status" hidden></p>
+      <section id="phone-alerts" class="phone-alerts" aria-labelledby="phone-title" hidden>
+        <h3 id="phone-title">Phone alerts</h3>
+        <p class="phone-help" id="phone-help">Get a notification when a fragrance on this device’s watchlist comes back in stock, even with the dashboard closed.</p>
+        <form hidden>
+          <label class="pair-field">Pairing code
+            <input type="password" name="pairing-code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="SW-…" aria-describedby="phone-help">
+          </label>
+          <button class="outline" type="submit">Enable phone alerts</button>
+        </form>
+        <div class="phone-actions">
+          <button class="outline" id="phone-test" type="button" hidden>Send a test</button>
+          <button class="outline" id="phone-disable" type="button" hidden>Turn off phone alerts</button>
+        </div>
+        <p class="status-text" role="status"></p>
+      </section>
       <div id="catalog-tools" class="catalog-tools">
         <div class="search">
           <label class="sr-only" for="search">Search fragrances</label>
