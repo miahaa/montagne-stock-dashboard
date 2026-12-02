@@ -1,7 +1,12 @@
 "use strict";
 
 const $ = (selector) => document.querySelector(selector);
-const views = { catalog: "Fragrance catalog", watchlist: "Your watchlist", history: "Stock history" };
+const views = {
+  catalog: "Fragrance catalog",
+  watchlist: "Your watchlist",
+  history: "Stock history",
+  rarity: "Hardest to catch",
+};
 const pageSize = 16;
 const watchKey = "montagne-stock-watchlist";
 const noticeKey = "montagne-browser-alerts";
@@ -201,6 +206,7 @@ function renderResults() {
   results.classList.toggle("timeline", view === "history");
   $("#show-more").hidden = true;
   $("#result-count").textContent = "";
+  if (view === "rarity") return;
   if (!snapshot) {
     renderEmpty("The catalog will appear after the first successful stock check.");
     return;
@@ -224,19 +230,29 @@ function syncAlertsButton() {
 
 function changeView() {
   view = Object.hasOwn(views, location.hash.slice(1)) ? location.hash.slice(1) : "catalog";
+  const isRarity = view === "rarity";
+  const restocks = view === "history" || isRarity;
   limit = pageSize;
   stockFilter = "all";
   $("#search").value = "";
   for (const tab of document.querySelectorAll("[data-view]")) {
-    if (tab.dataset.view === view) tab.setAttribute("aria-current", "page");
+    if (tab.dataset.view === (isRarity ? "history" : view)) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
+  }
+  for (const link of document.querySelectorAll("[data-history-view]")) {
+    if (link.dataset.historyView === view) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   }
   for (const filter of document.querySelectorAll("[data-stock]")) {
     filter.setAttribute("aria-pressed", String(filter.dataset.stock === "all"));
   }
   $("#collection-title").textContent = views[view];
-  $("#catalog-tools").hidden = view === "history";
+  $("#catalog-tools").hidden = restocks;
+  $("#history-views").hidden = !restocks;
+  $("#rarity-panel").hidden = !isRarity;
   $("#history-tools").hidden = view !== "history";
+  $("#result-count").hidden = isRarity;
+  results.hidden = isRarity;
   $("#notification-status").hidden = true;
   syncAlertsButton();
   renderResults();
