@@ -76,7 +76,7 @@ nav a[aria-current="page"]::after { content: ""; height: 2px; background: var(--
 .history-views { display: flex; flex-wrap: wrap; gap: 4px; margin: 18px 0 14px; }
 .history-views a { border-radius: 6px; color: var(--green); padding: 7px 11px; font-size: 13px; font-weight: 700; }
 .history-views a[aria-current="page"] { background: var(--green); color: var(--white); }
-.rarity-summary, .rarity-sources, .sellout-summary, .sellout-sources { color: var(--muted); font-size: 13px; line-height: 1.5; max-width: 75ch; }
+.rarity-summary, .rarity-sources, .sellout-summary, .sellout-sources, #watchlist-sellout-note { color: var(--muted); font-size: 13px; line-height: 1.5; max-width: 75ch; }
 .rarity-list { columns: 2 220px; column-gap: 28px; margin: 14px 0; padding: 10px 18px 10px 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
 .rarity-list li { break-inside: avoid; padding: 7px 0 7px 3px; font-size: 14px; }
 .rarity-list li::marker, .sellout-list li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -105,6 +105,12 @@ nav a[aria-current="page"]::after { content: ""; height: 2px; background: var(--
 .product h3 { font: 28px/.96 var(--serif); margin: 12px 0 0; overflow-wrap: anywhere; }
 .product h3 a:hover, .timeline a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .inspiration { color: var(--muted); font-size: 12px; line-height: 1.35; margin: 7px 0 0; }
+#watchlist-sellout-note { margin: 15px 0 0; }
+#watchlist-sellout-note a, .watch-sellout a { text-decoration: underline; text-underline-offset: 3px; }
+.watch-sellout { display: grid; gap: 4px; margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.35; }
+.watch-sellout p { margin: 0; }
+.watch-sellout-summary { font-weight: 700; }
+.watch-sellout-fastest, .watch-sellout-example { color: var(--muted); }
 .outline { background: var(--white); color: var(--green); border: 1px solid var(--line); border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 700; }
 .outline:hover, .watch:hover { box-shadow: inset 0 0 0 1px var(--leaf); }
 .more { display: block; margin: 24px auto 0; }

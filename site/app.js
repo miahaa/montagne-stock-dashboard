@@ -9,6 +9,7 @@ const views = {
   fastest: "Fastest sellouts",
 };
 const rankingViews = new Set(["rarity", "fastest"]);
+const selloutHistory = JSON.parse($("#sellout-history")?.textContent ?? '{"products":{},"examples":{}}');
 const pageSize = 16;
 const watchKey = "montagne-stock-watchlist";
 const noticeKey = "montagne-browser-alerts";
@@ -68,6 +69,48 @@ function setBadge(badge, available, timeline = false) {
   badge.classList.toggle("available", available);
 }
 
+function formatSelloutDuration(seconds) {
+  const rounded = Math.round(seconds);
+  if (rounded < 60) return `${rounded} sec`;
+  if (rounded < 600 && rounded % 60) {
+    return `${Math.floor(rounded / 60)} min ${rounded % 60} sec`;
+  }
+  const minutes = Math.round(seconds / 60);
+  return [
+    [Math.floor(minutes / 1440), "d"],
+    [Math.floor(minutes / 60) % 24, "h"],
+    [minutes % 60, "min"],
+  ].filter(([value]) => value > 0).map(([value, unit]) => `${value} ${unit}`).join(" ");
+}
+
+function renderWatchSellout(card, id) {
+  const panel = card.querySelector(".watch-sellout");
+  if (!panel) return;
+  const summary = panel.querySelector(".watch-sellout-summary");
+  const history = selloutHistory.products[id];
+  const example = selloutHistory.examples[id];
+  panel.hidden = false;
+  if (history) {
+    const { medianSeconds, fastestSeconds, count } = history;
+    const median = formatSelloutDuration(medianSeconds);
+    summary.textContent = count === 1 ? `Observed ${median} · 1 restock` : `Median ${median} · ${count} restocks`;
+    if (count > 1) {
+      const fastest = panel.querySelector(".watch-sellout-fastest");
+      fastest.textContent = `Fastest in Monty Filters · ${formatSelloutDuration(fastestSeconds)}`;
+      fastest.hidden = false;
+    }
+  } else {
+    summary.textContent = "No median available";
+  }
+  if (example) {
+    const detail = panel.querySelector(".watch-sellout-example");
+    const source = detail.querySelector("a");
+    source.href = `https://www.scent-alert.com/fragrance/${example.sourceId}`;
+    source.textContent = `${formatSelloutDuration(example.seconds)} on ${example.date} · ScentAlert`;
+    detail.hidden = false;
+  }
+}
+
 function renderOverview() {
   if (!snapshot) return;
   const total = snapshot.products.length;
@@ -123,6 +166,7 @@ function productCard(product) {
   card.querySelector(".price").textContent = product.price;
   inspiration.textContent = product.inspired_by ? `Inspired by ${titleCase(product.inspired_by)}` : "";
   inspiration.hidden = !product.inspired_by;
+  if (view === "watchlist") renderWatchSellout(card, product.id);
   setBadge(card.querySelector(".badge"), product.available);
   const button = card.querySelector(".watch");
   button.dataset.productId = product.id;
@@ -204,6 +248,8 @@ function renderHistory(events) {
 function renderResults() {
   const focused = document.activeElement?.dataset.productId;
   $("#watch-count").textContent = watched.size;
+  const selloutNote = $("#watchlist-sellout-note");
+  if (selloutNote) selloutNote.hidden = view !== "watchlist" || !watched.size;
   results.replaceChildren();
   results.classList.toggle("timeline", view === "history");
   $("#show-more").hidden = true;

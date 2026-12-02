@@ -72,6 +72,11 @@
         </div>
         <p class="status-text" role="status"></p>
       </section>
+      <p id="watchlist-sellout-note" hidden>
+        Sellout times are based on completed restocks observed Oct 21–Dec 1, 2026.
+        Checking intervals vary. Additional observations are labeled on the cards.
+        <a href="https://github.com/jnees/montagne-filter-plugin/blob/f5352eabf509438d120cad6dbcc745612c9863c5/data/events.csv" target="_blank" rel="noopener">Monty Filters event log</a>
+      </p>
       <div id="catalog-tools" class="catalog-tools">
         <div class="search">
           <label class="sr-only" for="search">Search fragrances</label>
@@ -394,8 +399,119 @@
         <div class="product-meta"><span class="badge"></span><span class="price"></span></div>
         <h3><a class="product-link" target="_blank" rel="noopener"></a></h3>
         <p class="inspiration"></p>
+        <div class="watch-sellout" hidden>
+          <p class="watch-sellout-summary"></p>
+          <p class="watch-sellout-fastest" hidden></p>
+          <p class="watch-sellout-example" hidden>
+            <a target="_blank" rel="noopener"></a>
+          </p>
+        </div>
       </div>
     </article>
   </template>
+  <script id="sellout-history" type="application/json">
+  {
+    "products": {
+      "5c81fb2eeef1a1f6d6f2c936": {"medianSeconds":75444.5,"fastestSeconds":49406.0,"count":4},
+      "5c85cedd971a187cd9a92c94": {"medianSeconds":2867128.0,"fastestSeconds":2867128.0,"count":1},
+      "5c85d00eee6eb059ac4c44fd": {"medianSeconds":823842.5,"fastestSeconds":432794.0,"count":2},
+      "5c85d6bfee6eb059ac4c86ed": {"medianSeconds":219716.0,"fastestSeconds":154231.0,"count":3},
+      "5d156a9ca50704000135822a": {"medianSeconds":60239.0,"fastestSeconds":60239.0,"count":1},
+      "5d156e8c194e2800011e265d": {"medianSeconds":1643031.0,"fastestSeconds":1643031.0,"count":1},
+      "5d315a9f6f4bbd00017c4566": {"medianSeconds":54847.0,"fastestSeconds":14404.0,"count":4},
+      "5d8562ebe7a895378260f972": {"medianSeconds":568333.0,"fastestSeconds":3518.0,"count":2},
+      "5d856a131d47f936912e17ff": {"medianSeconds":915125.5,"fastestSeconds":620891.0,"count":2},
+      "5d9a8c17ce76032d73f21ee2": {"medianSeconds":664737.5,"fastestSeconds":528408.0,"count":2},
+      "5dc91eb8d343d40fa4524341": {"medianSeconds":176747.0,"fastestSeconds":17030.0,"count":3},
+      "5ddc994844621d14e348295c": {"medianSeconds":2951208.0,"fastestSeconds":2951208.0,"count":1},
+      "5df70592b21de9610bb0727e": {"medianSeconds":518445.0,"fastestSeconds":455590.0,"count":2},
+      "5e33d1d0239e650b841248fe": {"medianSeconds":1295888.0,"fastestSeconds":602870.0,"count":2},
+      "5e33d498e051ef5d56723831": {"medianSeconds":310996.5,"fastestSeconds":360.0,"count":4},
+      "5eb0c3c7a908ee3b46b5d5d9": {"medianSeconds":96755.0,"fastestSeconds":53039.0,"count":2},
+      "5edf0053c692cc73794787bb": {"medianSeconds":1316055.5,"fastestSeconds":34901.0,"count":2},
+      "5f12a1f52aff90137f97a617": {"medianSeconds":1445788.5,"fastestSeconds":1133148.0,"count":2},
+      "5f6032b0232bfb338db9e314": {"medianSeconds":2352767.0,"fastestSeconds":2352767.0,"count":1},
+      "5fa9f7244e5ce030c7f204ae": {"medianSeconds":290157.0,"fastestSeconds":290157.0,"count":1},
+      "5fbf2ce47acac6192ab3f93b": {"medianSeconds":1805261.0,"fastestSeconds":1805261.0,"count":1},
+      "5fbf2f1c18e72e5fdbcb4add": {"medianSeconds":253718.0,"fastestSeconds":7192.0,"count":3},
+      "5fbf31b99ee0f32b874774b9": {"medianSeconds":90604.0,"fastestSeconds":21107.0,"count":2},
+      "601671084f4ce571ffd4cb7c": {"medianSeconds":530304.0,"fastestSeconds":136672.0,"count":3},
+      "60727ca780622017382f71ba": {"medianSeconds":1475664.0,"fastestSeconds":180.0,"count":2},
+      "60727efb01a4c30c5bcb81d4": {"medianSeconds":3014987.0,"fastestSeconds":3014987.0,"count":1},
+      "6072818c957bbe38450b4efa": {"medianSeconds":86454.0,"fastestSeconds":86454.0,"count":1},
+      "61f4723dcb6668264d001f22": {"medianSeconds":105003.0,"fastestSeconds":23240.0,"count":5},
+      "622bf2426ad72e19537c6a06": {"medianSeconds":610380.0,"fastestSeconds":610380.0,"count":1},
+      "6258932ae16eaf72b1b8c7be": {"medianSeconds":88415.5,"fastestSeconds":360.0,"count":2},
+      "6307d1f6fbc3860a010741d0": {"medianSeconds":1306049.0,"fastestSeconds":1306049.0,"count":1},
+      "636edeb95e4d981e96bc9c2b": {"medianSeconds":1128476.0,"fastestSeconds":1128476.0,"count":1},
+      "637fd3bfd8416f0f2a81cde7": {"medianSeconds":272809.0,"fastestSeconds":272809.0,"count":1},
+      "637fd497d8416f0f2a81ce56": {"medianSeconds":1236372.0,"fastestSeconds":1236372.0,"count":1},
+      "63a8a4cf52572d298f532202": {"medianSeconds":900521.0,"fastestSeconds":3010.0,"count":2},
+      "63a8a6605264dd4330467286": {"medianSeconds":50144.0,"fastestSeconds":3599.0,"count":5},
+      "63a8a7868101d462b0bf0825": {"medianSeconds":700179.5,"fastestSeconds":561558.0,"count":2},
+      "64026b1b6fe4e134a9ad23e1": {"medianSeconds":1133088.0,"fastestSeconds":1133088.0,"count":1},
+      "6402709bc1b1641c8aba40d3": {"medianSeconds":948454.0,"fastestSeconds":948454.0,"count":1},
+      "641cad4425312c598c990e96": {"medianSeconds":525624.0,"fastestSeconds":93501.0,"count":2},
+      "641cafdc25312c598c991198": {"medianSeconds":1135612.0,"fastestSeconds":50687.0,"count":3},
+      "6442f11b066bc57db5831496": {"medianSeconds":530872.0,"fastestSeconds":530872.0,"count":1},
+      "6442f21e066bc57db583155c": {"medianSeconds":405426.0,"fastestSeconds":282444.0,"count":2},
+      "6465ba1b5a521e20c0af66a8": {"medianSeconds":76685.0,"fastestSeconds":76685.0,"count":1},
+      "6495e529274eb66f39ff27d9": {"medianSeconds":16345.0,"fastestSeconds":3604.0,"count":3},
+      "6495e9b304f9433aeef7cec1": {"medianSeconds":1135612.0,"fastestSeconds":1135612.0,"count":1},
+      "6495eceb2e6c156fc0a53604": {"medianSeconds":1595779.5,"fastestSeconds":3764.0,"count":2},
+      "64cd5703825b0778a4f12888": {"medianSeconds":118874.0,"fastestSeconds":10881.0,"count":10},
+      "64cd586e825b0778a4f12a03": {"medianSeconds":43560.5,"fastestSeconds":9886.0,"count":2},
+      "64cd595c825b0778a4f12aea": {"medianSeconds":408503.0,"fastestSeconds":408503.0,"count":1},
+      "6520514daeccc37e9b2137e1": {"medianSeconds":270.0,"fastestSeconds":180.0,"count":2},
+      "65208813aeccc37e9b216000": {"medianSeconds":131726.0,"fastestSeconds":6299.0,"count":2},
+      "65208b09f1c1e55ebd113c2c": {"medianSeconds":776161.0,"fastestSeconds":419294.0,"count":2},
+      "6539399fb00d14145d276f4f": {"medianSeconds":353582.5,"fastestSeconds":88978.0,"count":2},
+      "653c17913bfeb273503b2902": {"medianSeconds":1146559.0,"fastestSeconds":1146559.0,"count":1},
+      "653c19f73bfeb273503b2bf0": {"medianSeconds":340883.0,"fastestSeconds":158153.0,"count":2},
+      "655f8fbf30827b393c255c50": {"medianSeconds":180.0,"fastestSeconds":180.0,"count":1},
+      "65aadddc61645d2a3ccac6c0": {"medianSeconds":530872.0,"fastestSeconds":530872.0,"count":1},
+      "65aae2104ee76a4e35e510f9": {"medianSeconds":528348.0,"fastestSeconds":528348.0,"count":1},
+      "66354f8caeb31445592a5442": {"medianSeconds":668949.5,"fastestSeconds":105001.0,"count":2},
+      "6635502661689a56db481742": {"medianSeconds":24201.0,"fastestSeconds":24201.0,"count":1},
+      "666c9a0451c1ee4ca46addcf": {"medianSeconds":9034.0,"fastestSeconds":9034.0,"count":1},
+      "666c9e1d51c1ee4ca46ae26b": {"medianSeconds":180.0,"fastestSeconds":180.0,"count":3},
+      "667f11a8d3d8b7626fc3e6d6": {"medianSeconds":153814.0,"fastestSeconds":153814.0,"count":1},
+      "66c8bbb178b0596da84f47dc": {"medianSeconds":262616.0,"fastestSeconds":180.0,"count":6},
+      "66c8bcdfc83048496717cde6": {"medianSeconds":2960974.0,"fastestSeconds":2960974.0,"count":1},
+      "66eddf377599897493e485f8": {"medianSeconds":1240358.0,"fastestSeconds":1240358.0,"count":1},
+      "66ede0c102d5aa1dfbaf7fbe": {"medianSeconds":2359819.0,"fastestSeconds":2359819.0,"count":1},
+      "671c02a4bd32d801cc4aeed6": {"medianSeconds":785153.5,"fastestSeconds":186261.0,"count":2},
+      "6748abd8777d7b48efda91ec": {"medianSeconds":1905952.0,"fastestSeconds":1905952.0,"count":1},
+      "6748ad7c777d7b48efda9321": {"medianSeconds":83894.0,"fastestSeconds":83894.0,"count":1},
+      "6748b3ef985e412c3947b8db": {"medianSeconds":1352176.5,"fastestSeconds":530872.0,"count":2},
+      "6748b5d7985e412c3947bb15": {"medianSeconds":272761.5,"fastestSeconds":3764.0,"count":2},
+      "679407ff268ad1226ad3c2b1": {"medianSeconds":2346348.0,"fastestSeconds":2346348.0,"count":1},
+      "67d4974d32dd7a4c710b2f00": {"medianSeconds":83894.0,"fastestSeconds":83894.0,"count":1},
+      "67d497e8b8f32226f0bc78bd": {"medianSeconds":1737888.0,"fastestSeconds":1737888.0,"count":1},
+      "6802af8d36ea51214f428e6f": {"medianSeconds":534647.0,"fastestSeconds":534647.0,"count":1},
+      "684c8d582427cd1f49ad47bd": {"medianSeconds":3764.0,"fastestSeconds":3764.0,"count":1},
+      "687ab0314cba736f8183f8b9": {"medianSeconds":132085.0,"fastestSeconds":132085.0,"count":1},
+      "689656776f6e084af581d070": {"medianSeconds":79911.0,"fastestSeconds":1080.0,"count":4},
+      "68f27d0d6cd2116871869c03": {"medianSeconds":815471.5,"fastestSeconds":607020.0,"count":2},
+      "692783928342631cdb514965": {"medianSeconds":266870.5,"fastestSeconds":2929.0,"count":2},
+      "6927866044adae395c90e66f": {"medianSeconds":1737888.0,"fastestSeconds":1737888.0,"count":1},
+      "6973ec4ea5f8c97555f97f8a": {"medianSeconds":540.0,"fastestSeconds":540.0,"count":1},
+      "69d9505fe8c53572a3eb80e0": {"medianSeconds":2346348.0,"fastestSeconds":2346348.0,"count":1},
+      "69d951bde8c53572a3eb8249": {"medianSeconds":276273.0,"fastestSeconds":276273.0,"count":1},
+      "6a19e4c4c754b75f2e4d4196": {"medianSeconds":528288.0,"fastestSeconds":528288.0,"count":1},
+      "6a19e697089d1869aaa43b9a": {"medianSeconds":2420750.0,"fastestSeconds":2420750.0,"count":1},
+      "6a63cdcd2863cf53bc47bc6c": {"medianSeconds":71228.0,"fastestSeconds":180.0,"count":6},
+      "6a63cf0bee0be1675472f544": {"medianSeconds":875859.5,"fastestSeconds":360.0,"count":2},
+      "6a63cfcccc64063e799e9d7c": {"medianSeconds":1845218.0,"fastestSeconds":1845218.0,"count":1},
+      "6ab6da2f44aea31d23e23b95": {"medianSeconds":4118.0,"fastestSeconds":60.0,"count":5},
+      "6b08c004fb01400e4e757458": {"medianSeconds":2149.0,"fastestSeconds":180.0,"count":2},
+      "6b08c42eb3848c5fd8778bd3": {"medianSeconds":1972.0,"fastestSeconds":180.0,"count":2}
+    },
+    "examples": {
+      "5c85ccab419202963220948f": {"seconds":48293,"date":"Aug 28","sourceId":"5eab8c6e-a7ce-4b98-a3f4-1adb1dcae7db"},
+      "63a8a7868101d462b0bf0825": {"seconds":1202,"date":"Nov 21","sourceId":"2d94aa2f-9338-479e-a7b1-023adb4bcedf"}
+    }
+  }
+  </script>
 </body>
 </html>
