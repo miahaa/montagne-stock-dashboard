@@ -12,7 +12,9 @@ const rankingViews = new Set(["rarity", "fastest"]);
 const selloutHistory = JSON.parse($("#sellout-history")?.textContent ?? '{"products":{},"examples":{}}');
 const pageSize = 16;
 const watchKey = "montagne-stock-watchlist";
+const watchlistSortKey = "montagne-watchlist-sort";
 const noticeKey = "montagne-browser-alerts";
+const sort = $("#sort");
 
 function readPreference(key, fallback) {
   try {
@@ -33,6 +35,8 @@ function savePreference(key, value) {
 const storedWatchlist = readPreference(watchKey, []);
 const watched = new Set(Array.isArray(storedWatchlist) ? storedWatchlist : []);
 let alerts = readPreference(noticeKey, false);
+let watchlistSort = readPreference(watchlistSortKey, "availability");
+let catalogSort = "availability";
 let snapshot = null;
 let stockFilter = "all";
 let view = "catalog";
@@ -81,6 +85,13 @@ function formatSelloutDuration(seconds) {
     [Math.floor(minutes / 60) % 24, "h"],
     [minutes % 60, "min"],
   ].filter(([value]) => value > 0).map(([value, unit]) => `${value} ${unit}`).join(" ");
+}
+
+function fastestSellout(id) {
+  return Math.min(
+    selloutHistory.products[id]?.fastestSeconds ?? Infinity,
+    selloutHistory.examples[id]?.seconds ?? Infinity,
+  );
 }
 
 function renderWatchSellout(card, id) {
@@ -201,12 +212,17 @@ function renderProducts(products) {
     availability: (first, second) => Number(second.available) - Number(first.available) || compareName(first, second),
     name: compareName,
     price: (first, second) => formatPrice(first.price) - formatPrice(second.price) || compareName(first, second),
+    sellout: (first, second) => {
+      const firstTime = fastestSellout(first.id);
+      const secondTime = fastestSellout(second.id);
+      return firstTime === secondTime ? compareName(first, second) : firstTime - secondTime;
+    },
   };
   const matching = products.filter((product) =>
     (view !== "watchlist" || watched.has(product.id)) &&
     (stockFilter === "all" || product.available === (stockFilter === "available")) &&
     terms.every((term) => normalized(product.title).includes(term))
-  ).sort(sorted[$("#sort").value]);
+  ).sort(sorted[sort.value]);
   if (!matching.length) {
     renderEmpty(view === "watchlist" && !watched.size
       ? "Your watchlist is empty. Use the star on a catalog card to save a fragrance."
@@ -250,6 +266,8 @@ function renderResults() {
   $("#watch-count").textContent = watched.size;
   const selloutNote = $("#watchlist-sellout-note");
   if (selloutNote) selloutNote.hidden = view !== "watchlist" || !watched.size;
+  const selloutSortNote = $("#sellout-sort-note");
+  if (selloutSortNote) selloutSortNote.hidden = sort.value !== "sellout";
   results.replaceChildren();
   results.classList.toggle("timeline", view === "history");
   $("#show-more").hidden = true;
@@ -280,6 +298,14 @@ function changeView() {
   view = Object.hasOwn(views, location.hash.slice(1)) ? location.hash.slice(1) : "catalog";
   const ranking = rankingViews.has(view);
   const restocks = view === "history" || ranking;
+  const isWatchlist = view === "watchlist";
+  const selloutOption = sort.querySelector('option[value="sellout"]');
+  if (selloutOption) {
+    selloutOption.hidden = !isWatchlist;
+    selloutOption.disabled = !isWatchlist;
+  }
+  sort.value = isWatchlist ? watchlistSort : catalogSort;
+  if (!sort.value) sort.value = "availability";
   limit = pageSize;
   stockFilter = "all";
   $("#search").value = "";
@@ -366,7 +392,17 @@ for (const filter of document.querySelectorAll("[data-stock]")) {
     renderResults();
   });
 }
-for (const field of ["#search", "#sort", "#only-watched"]) {
+sort.addEventListener("change", () => {
+  if (view === "watchlist") {
+    watchlistSort = sort.value;
+    savePreference(watchlistSortKey, watchlistSort);
+  } else {
+    catalogSort = sort.value;
+  }
+  limit = pageSize;
+  renderResults();
+});
+for (const field of ["#search", "#only-watched"]) {
   $(field).addEventListener(field === "#search" ? "input" : "change", () => {
     limit = pageSize;
     renderResults();

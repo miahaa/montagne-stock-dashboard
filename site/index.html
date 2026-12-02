@@ -75,6 +75,7 @@
       <p id="watchlist-sellout-note" hidden>
         Sellout times are based on completed restocks observed Oct 21–Dec 1, 2026.
         Checking intervals vary. Additional observations are labeled on the cards.
+        <span id="sellout-sort-note" hidden>Fastest sellout uses the shortest time on each card. Fragrances with no timed sellout appear last.</span>
         <a href="https://github.com/jnees/montagne-filter-plugin/blob/f5352eabf509438d120cad6dbcc745612c9863c5/data/events.csv" target="_blank" rel="noopener">Monty Filters event log</a>
       </p>
       <div id="catalog-tools" class="catalog-tools">
@@ -89,10 +90,11 @@
         </div>
         <div class="sort">
           <label for="sort">Sort</label>
-          <select id="sort">
+          <select id="sort" aria-label="Sort fragrances">
             <option value="availability">Availability</option>
             <option value="name">Name A–Z</option>
             <option value="price">Lowest price</option>
+            <option value="sellout" hidden disabled>Fastest sellout</option>
           </select>
         </div>
       </div>
