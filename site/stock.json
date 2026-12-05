@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T07:45:34+00:00",
+  "checked_at": "2026-12-05T03:03:53+00:00",
   "products": [
     {
       "id": "637fd2f74fb1dc6573506f26",
@@ -19,7 +19,7 @@
       "url": "https://www.montagneparfums.com/fragrance/afternoon-dive",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1683643296406-3V5KMBKE5KLO0BA4RQAB/AFTERNOON+DIVE+MOCK+UP.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6896579c2352f55305f7ea4a",
@@ -59,7 +59,7 @@
       "url": "https://www.montagneparfums.com/fragrance/ambremusc",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684389102431-EKON65MZQ5MSRQ0D98RH/AMBRE+MUSC.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "65aadddc61645d2a3ccac6c0",
@@ -79,7 +79,7 @@
       "url": "https://www.montagneparfums.com/fragrance/another-14",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1686198829167-PWKTZNZ64ORT3DK8IQ4D/ANOTHER+14.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "626e1eee0aa83e2ddf652b81",
@@ -89,7 +89,7 @@
       "url": "https://www.montagneparfums.com/fragrance/aoud-bouquet",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1686198853014-IF3R9XTYVA2EPIISCK5H/AOUD+BOUQUET.jpg",
       "price": "$40.00",
-      "available": true
+      "available": false
     },
     {
       "id": "6748abd8777d7b48efda91ec",
@@ -119,7 +119,7 @@
       "url": "https://www.montagneparfums.com/fragrance/apple-cognac-on-the-rocks",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1688064103437-O93HV0NCJHZX2CMS1UG5/APPLE+COGNAC+OTR.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "636eddc4f75f4e3465719de4",
@@ -159,7 +159,7 @@
       "url": "https://www.montagneparfums.com/fragrance/arcticpalace",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684390347978-XG14OXE00QEV4L9F0TW0/ARCTIC+PALACE.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "5dc91eb8d343d40fa4524341",
@@ -169,7 +169,7 @@
       "url": "https://www.montagneparfums.com/fragrance/azonto",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684389663786-QZS9GYPKOHHXA482DBUW/AZONTO.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6a63cdcd2863cf53bc47bc6c",
@@ -208,7 +208,7 @@
       "title": "BLEU TALISMAN INSPIRED BY EX NIHILO BLUE TALISMAN",
       "url": "https://www.montagneparfums.com/fragrance/u5r9io7pjobrurk43byiz5eojzswz0",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1718394872329-S732PFKDYWO5FKNYPIU9/BLEU+TALISMAN.jpg",
-      "price": "$22.50",
+      "price": "$45.00",
       "available": false
     },
     {
@@ -259,7 +259,7 @@
       "url": "https://www.montagneparfums.com/fragrance/buko-intense",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684388485485-AKYED32O5VRX0XQWTM37/BUKO+INTENSE.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6635502661689a56db481742",
@@ -279,7 +279,7 @@
       "url": "https://www.montagneparfums.com/fragrance/cannoli",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684391177750-R3WMO8H0B9C9XO2DW0WV/CANNOLI.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "679407ff268ad1226ad3c2b1",
@@ -369,7 +369,7 @@
       "url": "https://www.montagneparfums.com/fragrance/citrus-water",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1686198899170-6DGNE9JLU7JLFSD2GSWU/CITRUS+WATER.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "687ab0314cba736f8183f8b9",
@@ -449,7 +449,7 @@
       "url": "https://www.montagneparfums.com/fragrance/eaudemontagne",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684389421452-TYSOG6KG5T8ZPP85N3WX/EAU+DE+MONTAGNE.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "63a8a6605264dd4330467286",
@@ -459,7 +459,7 @@
       "url": "https://www.montagneparfums.com/fragrance/eau-gaiac",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1688063877050-HG95CS3D5TSDW61H0JBH/EAU+GAIAC+%281%29.jpg",
       "price": "$50.00",
-      "available": false
+      "available": true
     },
     {
       "id": "63a8a7868101d462b0bf0825",
@@ -499,7 +499,7 @@
       "url": "https://www.montagneparfums.com/fragrance/eau-rose",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684390775852-HURKH4J395ND7ZFTXE0K/EAU+ROSE.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "5c85cedd971a187cd9a92c94",
@@ -509,7 +509,7 @@
       "url": "https://www.montagneparfums.com/fragrance/eau-santal",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1683816136170-E8SWKN9IW4MNDO2WA4HS/EAU+SANTAL.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6442f11b066bc57db5831496",
@@ -649,7 +649,7 @@
       "url": "https://www.montagneparfums.com/fragrance/galilean",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1686198961404-5QKPTFVOJ1LJ2TZAQVAY/GALILEAN.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6465bae947363a27d17fa30e",
@@ -669,7 +669,7 @@
       "url": "https://www.montagneparfums.com/fragrance/gentle-silver-inspired-by-mfk-gentle-fluidity-silver",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/7656672c-5dc8-4e5e-9ad2-991c096de4e0/GENTLE+SILVER.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6495eceb2e6c156fc0a53604",
@@ -769,7 +769,7 @@
       "url": "https://www.montagneparfums.com/fragrance/herb-garden-inspired-by-guerlain-herbes-troublantes",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/44b494a6-634c-4f98-8f7f-867696945d41/HERB+GARDEN.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "64026eb86fe4e134a9ad2802",
@@ -929,7 +929,7 @@
       "url": "https://www.montagneparfums.com/fragrance/la-ciel-de-nuit",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1683816174869-2E01JEE1RROJXU7LDDEJ/LA+CIEL+DE+NUIT.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "67d4988a9a20977cc608e0a8",
@@ -969,7 +969,7 @@
       "url": "https://www.montagneparfums.com/fragrance/le-bonbon-intense",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1686198691027-NBHQ5G33YG8I3VNJMFNU/LE+BONBON+INTENSE.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "622bf2426ad72e19537c6a06",
@@ -979,7 +979,7 @@
       "url": "https://www.montagneparfums.com/fragrance/london",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1686198784989-E3WD2GG2ZFXCV2M0U2RV/LONDON.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6748b5d7985e412c3947bb15",
@@ -1058,7 +1058,7 @@
       "title": "MARINE ZEST INSPIRED BY FRAGRANCE DU BOIS ZEST MARIN",
       "url": "https://www.montagneparfums.com/fragrance/marine-zest-inspired-by-fragrance-du-bois-zest-marin",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1696616903039-8P3JCVMP5ILFK38MFOXT/MARINE+ZEST.jpg",
-      "price": "$20.00",
+      "price": "$40.00",
       "available": false
     },
     {
@@ -1119,7 +1119,7 @@
       "url": "https://www.montagneparfums.com/fragrance/monkey-special-inspired-by-xerjoff-tony-iommi-monkey-special",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/ed7a5efc-55e9-42d1-b375-4c4255c9e061/MONKEY+SPECIAL.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "640268d8fade8f7413d7edaa",
@@ -1379,7 +1379,7 @@
       "url": "https://www.montagneparfums.com/fragrance/pinkrose",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684390377910-1D54NQGZZD7IH5SUAISV/PINK+ROSE.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6402709bc1b1641c8aba40d3",
@@ -1469,7 +1469,7 @@
       "url": "https://www.montagneparfums.com/fragrance/pure-white-rose",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684390499061-TS4PRW0AKAIAM8GYQRUD/PURE+WHITE+ROSE.jpg",
       "price": "$40.00",
-      "available": true
+      "available": false
     },
     {
       "id": "5f8224166902e96ff684b995",
@@ -1488,7 +1488,7 @@
       "title": "RICH SANTAL INSPIRED BY FRAGRANCE DU BOIS SANTAL COMPLET",
       "url": "https://www.montagneparfums.com/fragrance/richsantal",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1686195914873-T4QGT67VOVUNG2RS4SIV/RICH+SANTAL.jpg",
-      "price": "$20.00",
+      "price": "$40.00",
       "available": false
     },
     {
@@ -1519,7 +1519,7 @@
       "url": "https://www.montagneparfums.com/fragrance/salted-citrus-original-creation",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/3cb9fcf3-a086-4ea0-89c4-b393b07ce4d9/SALTED+CITRUS.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "692789f344adae395c90ea6d",
@@ -1738,7 +1738,7 @@
       "title": "TORINO 2021 INSPIRED BY XERJOFF TORINO21",
       "url": "https://www.montagneparfums.com/fragrance/torino-2021",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1688064473346-RYCV37DJAGKH5VJRUPOG/TORINO+2021+%281%29.jpg",
-      "price": "$20.00",
+      "price": "$40.00",
       "available": false
     },
     {
@@ -1832,5 +1832,174 @@
       "available": false
     }
   ],
-  "events": []
+  "events": [
+    {
+      "id": "641cad4425312c598c990e96",
+      "name": "AFTERNOON DIVE",
+      "url": "https://www.montagneparfums.com/fragrance/afternoon-dive",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5d156a9ca50704000135822a",
+      "name": "AMBRE MUSC",
+      "url": "https://www.montagneparfums.com/fragrance/ambremusc",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "6258932ae16eaf72b1b8c7be",
+      "name": "ANOTHER 14",
+      "url": "https://www.montagneparfums.com/fragrance/another-14",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "626e1eee0aa83e2ddf652b81",
+      "name": "AOUD BOUQUET",
+      "url": "https://www.montagneparfums.com/fragrance/aoud-bouquet",
+      "available": false,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "64026b1b6fe4e134a9ad23e1",
+      "name": "APPLE COGNAC ON THE ROCKS",
+      "url": "https://www.montagneparfums.com/fragrance/apple-cognac-on-the-rocks",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5e33d1d0239e650b841248fe",
+      "name": "ARCTIC PALACE",
+      "url": "https://www.montagneparfums.com/fragrance/arcticpalace",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5dc91eb8d343d40fa4524341",
+      "name": "AZONTO",
+      "url": "https://www.montagneparfums.com/fragrance/azonto",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "6465ba1b5a521e20c0af66a8",
+      "name": "BUKO INTENSE",
+      "url": "https://www.montagneparfums.com/fragrance/buko-intense",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5fbf2ce47acac6192ab3f93b",
+      "name": "CANNOLI",
+      "url": "https://www.montagneparfums.com/fragrance/cannoli",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "6307d1f6fbc3860a010741d0",
+      "name": "CITRUS WATER",
+      "url": "https://www.montagneparfums.com/fragrance/citrus-water",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5d8562ebe7a895378260f972",
+      "name": "EAU DE MONTAGNE",
+      "url": "https://www.montagneparfums.com/fragrance/eaudemontagne",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "63a8a6605264dd4330467286",
+      "name": "EAU GAIAC",
+      "url": "https://www.montagneparfums.com/fragrance/eau-gaiac",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5f12a1f52aff90137f97a617",
+      "name": "EAU ROSE",
+      "url": "https://www.montagneparfums.com/fragrance/eau-rose",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5c85cedd971a187cd9a92c94",
+      "name": "EAU SANTAL",
+      "url": "https://www.montagneparfums.com/fragrance/eau-santal",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "636edcef5e4d981e96bc9b2d",
+      "name": "GALILEAN",
+      "url": "https://www.montagneparfums.com/fragrance/galilean",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "66c8bbb178b0596da84f47dc",
+      "name": "GENTLE SILVER",
+      "url": "https://www.montagneparfums.com/fragrance/gentle-silver-inspired-by-mfk-gentle-fluidity-silver",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "692783928342631cdb514965",
+      "name": "HERB GARDEN",
+      "url": "https://www.montagneparfums.com/fragrance/herb-garden-inspired-by-guerlain-herbes-troublantes",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5c85d00eee6eb059ac4c44fd",
+      "name": "LA CIEL DE NUIT",
+      "url": "https://www.montagneparfums.com/fragrance/la-ciel-de-nuit",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "61f4723dcb6668264d001f22",
+      "name": "LE BONBON INTENSE",
+      "url": "https://www.montagneparfums.com/fragrance/le-bonbon-intense",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "622bf2426ad72e19537c6a06",
+      "name": "LONDON",
+      "url": "https://www.montagneparfums.com/fragrance/london",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "66eddf377599897493e485f8",
+      "name": "MONKEY SPECIAL",
+      "url": "https://www.montagneparfums.com/fragrance/monkey-special-inspired-by-xerjoff-tony-iommi-monkey-special",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5e33d498e051ef5d56723831",
+      "name": "PINK ROSE",
+      "url": "https://www.montagneparfums.com/fragrance/pinkrose",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "5eb0c6ea0df63364acb3529d",
+      "name": "PURE WHITE ROSE (MONTAGNE ORIGINAL)",
+      "url": "https://www.montagneparfums.com/fragrance/pure-white-rose",
+      "available": false,
+      "at": "2026-12-05T03:03:53+00:00"
+    },
+    {
+      "id": "6a19e862089d1869aaa43e06",
+      "name": "SALTED CITRUS (ORIGINAL CREATION)",
+      "url": "https://www.montagneparfums.com/fragrance/salted-citrus-original-creation",
+      "available": true,
+      "at": "2026-12-05T03:03:53+00:00"
+    }
+  ]
 }
