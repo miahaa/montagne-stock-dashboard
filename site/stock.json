@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T11:52:03+00:00",
+  "checked_at": "2026-12-19T00:53:31+00:00",
   "products": [
     {
       "id": "637fd2f74fb1dc6573506f26",
@@ -99,7 +99,7 @@
       "url": "https://www.montagneparfums.com/fragrance/aoud-maracuja-inspired-by-maison-crivelli-oud-maracuj",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/b967b571-a4bc-40b3-924d-2a567ec3ae2d/AOUD+MARACUJA.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6016738ff444774bdfc7bc41",
@@ -169,7 +169,7 @@
       "url": "https://www.montagneparfums.com/fragrance/azonto",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684389663786-QZS9GYPKOHHXA482DBUW/AZONTO.jpg",
       "price": "$40.00",
-      "available": true
+      "available": false
     },
     {
       "id": "6a63cdcd2863cf53bc47bc6c",
@@ -179,7 +179,7 @@
       "url": "https://www.montagneparfums.com/fragrance/azonto-absolu-inspired-by-byredo-bal-dafrique-absolu",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/35212f55-2e6b-4c21-8c26-49a91223185f/AZONTO+ABSOLU.jpg",
       "price": "$45.00",
-      "available": true
+      "available": false
     },
     {
       "id": "6b08c004fb01400e4e757458",
@@ -209,7 +209,7 @@
       "url": "https://www.montagneparfums.com/fragrance/u5r9io7pjobrurk43byiz5eojzswz0",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1718394872329-S732PFKDYWO5FKNYPIU9/BLEU+TALISMAN.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "641cae45c9f75278ace8831d",
@@ -259,7 +259,7 @@
       "url": "https://www.montagneparfums.com/fragrance/buko-intense",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684388485485-AKYED32O5VRX0XQWTM37/BUKO+INTENSE.jpg",
       "price": "$45.00",
-      "available": true
+      "available": false
     },
     {
       "id": "6635502661689a56db481742",
@@ -299,7 +299,7 @@
       "url": "https://www.montagneparfums.com/fragrance/carnal-gray-extrait",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1688064736332-WF592MUXHOCR431IPN1G/CARNAL+GRAY+EXTRAIT.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6072818c957bbe38450b4efa",
@@ -319,7 +319,7 @@
       "url": "https://www.montagneparfums.com/fragrance/cashmere-rose-inspired-by-creed-carmina",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1700761387082-I7TZUVXDY7S0J0S1DVP3/CASHMERE+ROSE.jpg",
       "price": "$45.00",
-      "available": true
+      "available": false
     },
     {
       "id": "65aae2104ee76a4e35e510f9",
@@ -429,7 +429,7 @@
       "url": "https://www.montagneparfums.com/fragrance/dream-catcher-inspired-by-louis-vuitton-attrape-rves",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/e0c9c780-9a27-4621-b2c2-1724e481c98d/DREAM+CATCHER.jpg",
       "price": "$45.00",
-      "available": true
+      "available": false
     },
     {
       "id": "5eb0c51874f3795bf901f84f",
@@ -449,7 +449,7 @@
       "url": "https://www.montagneparfums.com/fragrance/eaudemontagne",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684389421452-TYSOG6KG5T8ZPP85N3WX/EAU+DE+MONTAGNE.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "63a8a6605264dd4330467286",
@@ -459,7 +459,7 @@
       "url": "https://www.montagneparfums.com/fragrance/eau-gaiac",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1688063877050-HG95CS3D5TSDW61H0JBH/EAU+GAIAC+%281%29.jpg",
       "price": "$50.00",
-      "available": true
+      "available": false
     },
     {
       "id": "63a8a7868101d462b0bf0825",
@@ -479,7 +479,7 @@
       "url": "https://www.montagneparfums.com/fragrance/otws15i03wvm2nv0n3jlhkrhdp9jdq",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/649f774d-ce2e-4ef3-9221-b44dc15b1a25/EAU+MUSC.jpg",
       "price": "$40.00",
-      "available": true
+      "available": false
     },
     {
       "id": "65208b09f1c1e55ebd113c2c",
@@ -529,7 +529,7 @@
       "url": "https://www.montagneparfums.com/fragrance/eden-inspired-by-initio-rehab",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/97d7931f-2348-44b3-8b36-0ea21aa78d90/EDEN.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "5f603190821fec5d32a1acc8",
@@ -549,7 +549,7 @@
       "url": "https://www.montagneparfums.com/fragrance/elysian-fraiche",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684390831658-TD9HJSRXIY4NKG7KV81C/ELYSIAN+FRAICHE.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "5f6032b0232bfb338db9e314",
@@ -559,7 +559,7 @@
       "url": "https://www.montagneparfums.com/fragrance/elysianintense",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684390902642-WXFNIU0EJYBEJR4RI12Z/ELYSIAN+INTENSE.jpg",
       "price": "$50.00",
-      "available": false
+      "available": true
     },
     {
       "id": "5e0b0ea820047132b442969b",
@@ -699,7 +699,7 @@
       "url": "https://www.montagneparfums.com/fragrance/gingham-green-inspired-by-pdm-greenley",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1698437161573-9UY52HXNBM91VYXAPZYD/GINGHAM+GREEN.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "65eb77cefae6634c27ba65b6",
@@ -809,7 +809,7 @@
       "url": "https://www.montagneparfums.com/fragrance/image-45-inspired-by-amouage-reflection-45",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1696631005433-BHOM2PO2RVY2RGHY0OXK/IMAGE+45.jpg",
       "price": "$50.00",
-      "available": true
+      "available": false
     },
     {
       "id": "64cd5703825b0778a4f12888",
@@ -879,7 +879,7 @@
       "url": "https://www.montagneparfums.com/fragrance/irishverbena",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684389493317-LGDFZL3WB6227RLZYRO0/IRISH+VERBENA.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "6973ed5b8407e66909b310a1",
@@ -979,7 +979,7 @@
       "url": "https://www.montagneparfums.com/fragrance/london",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1686198784989-E3WD2GG2ZFXCV2M0U2RV/LONDON.jpg",
       "price": "$40.00",
-      "available": true
+      "available": false
     },
     {
       "id": "6748b5d7985e412c3947bb15",
@@ -989,7 +989,7 @@
       "url": "https://www.montagneparfums.com/fragrance/luvrs-inspired-by-louis-vuitton-lovers",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/a68850a3-3f17-4f86-be3e-382932cc6e88/LUVRS.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "637fd1afd0766a2feb149b60",
@@ -1109,7 +1109,7 @@
       "url": "https://www.montagneparfums.com/fragrance/mojave-spirit-absolu-inspired-by-byredo-mojave-ghost-absolu",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/7052faa9-cfed-4a2d-9ff2-eabd23cea7c7/MOJAVE+SPIRIT+ABSOLU.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "66eddf377599897493e485f8",
@@ -1309,7 +1309,7 @@
       "url": "https://www.montagneparfums.com/fragrance/phantomnoir",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684390931381-W3PWJOR83X86HWG5410S/PHANTOM+NOIR.jpg",
       "price": "$40.00",
-      "available": true
+      "available": false
     },
     {
       "id": "655f8d28337af458e132ffaf",
@@ -1349,7 +1349,7 @@
       "url": "https://www.montagneparfums.com/fragrance/pineapple-intense",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1686198157375-J2FO2GNE2HKE2OU78SLW/PINEAPPLE+INTENSE.jpg",
       "price": "$55.00",
-      "available": true
+      "available": false
     },
     {
       "id": "63a8a4cf52572d298f532202",
@@ -1369,7 +1369,7 @@
       "url": "https://www.montagneparfums.com/fragrance/pineappleroyale",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1683816068547-GJC7HZ1AVY64JKC8PZNB/PINEAPPLE+ROYALE.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "5e33d498e051ef5d56723831",
@@ -1469,7 +1469,7 @@
       "url": "https://www.montagneparfums.com/fragrance/pure-white-rose",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684390499061-TS4PRW0AKAIAM8GYQRUD/PURE+WHITE+ROSE.jpg",
       "price": "$40.00",
-      "available": false
+      "available": true
     },
     {
       "id": "5f8224166902e96ff684b995",
@@ -1649,7 +1649,7 @@
       "url": "https://www.montagneparfums.com/fragrance/summer-song-inspired-by-louis-vuitton-sun-song",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1714770403285-O5SGZ9QKOXQWG8571JXH/SUMMER+SONG.jpg",
       "price": "$40.00",
-      "available": true
+      "available": false
     },
     {
       "id": "619f42afc9c3be6e804866bd",
@@ -1719,7 +1719,7 @@
       "url": "https://www.montagneparfums.com/fragrance/tobacconoir",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/1684390408779-VQGVK0ODA8VCL8BYG1JP/TOBACCO+NOIR.jpg",
       "price": "$40.00",
-      "available": true
+      "available": false
     },
     {
       "id": "622bebed90800846ca1881d6",
@@ -1799,7 +1799,7 @@
       "url": "https://www.montagneparfums.com/fragrance/victory-of-bacchus-inspired-by-argos-triumph-of-bacchus",
       "image": "https://images.squarespace-cdn.com/content/v1/5b947453e749403412d5025a/dac5b23b-0da4-435d-b1e8-b3d0320efce1/VICTORY+OF+BACCHUS.jpg",
       "price": "$45.00",
-      "available": false
+      "available": true
     },
     {
       "id": "60727d965173800a11d3ffb0",
@@ -1833,6 +1833,195 @@
     }
   ],
   "events": [
+    {
+      "id": "6748abd8777d7b48efda91ec",
+      "name": "AOUD MARACUJA",
+      "url": "https://www.montagneparfums.com/fragrance/aoud-maracuja-inspired-by-maison-crivelli-oud-maracuj",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "5dc91eb8d343d40fa4524341",
+      "name": "AZONTO",
+      "url": "https://www.montagneparfums.com/fragrance/azonto",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "6a63cdcd2863cf53bc47bc6c",
+      "name": "AZONTO ABSOLU",
+      "url": "https://www.montagneparfums.com/fragrance/azonto-absolu-inspired-by-byredo-bal-dafrique-absolu",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "666c9e1d51c1ee4ca46ae26b",
+      "name": "BLEU TALISMAN",
+      "url": "https://www.montagneparfums.com/fragrance/u5r9io7pjobrurk43byiz5eojzswz0",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "6465ba1b5a521e20c0af66a8",
+      "name": "BUKO INTENSE",
+      "url": "https://www.montagneparfums.com/fragrance/buko-intense",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "6442f21e066bc57db583155c",
+      "name": "CARNAL GRAY EXTRAIT",
+      "url": "https://www.montagneparfums.com/fragrance/carnal-gray-extrait",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "655f8e361acd1b71e884f2ac",
+      "name": "CASHMERE ROSE",
+      "url": "https://www.montagneparfums.com/fragrance/cashmere-rose-inspired-by-creed-carmina",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "689656776f6e084af581d070",
+      "name": "DREAM CATCHER",
+      "url": "https://www.montagneparfums.com/fragrance/dream-catcher-inspired-by-louis-vuitton-attrape-rves",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "5d8562ebe7a895378260f972",
+      "name": "EAU DE MONTAGNE",
+      "url": "https://www.montagneparfums.com/fragrance/eaudemontagne",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "63a8a6605264dd4330467286",
+      "name": "EAU GAIAC",
+      "url": "https://www.montagneparfums.com/fragrance/eau-gaiac",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "66ede0c102d5aa1dfbaf7fbe",
+      "name": "EAU MUSC",
+      "url": "https://www.montagneparfums.com/fragrance/otws15i03wvm2nv0n3jlhkrhdp9jdq",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "67d4974d32dd7a4c710b2f00",
+      "name": "EDEN",
+      "url": "https://www.montagneparfums.com/fragrance/eden-inspired-by-initio-rehab",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "5f60302777055511b648ded9",
+      "name": "ELYSIAN FRAICHE",
+      "url": "https://www.montagneparfums.com/fragrance/elysian-fraiche",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "5f6032b0232bfb338db9e314",
+      "name": "ELYSIAN INTENSE",
+      "url": "https://www.montagneparfums.com/fragrance/elysianintense",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "653c17913bfeb273503b2902",
+      "name": "GINGHAM GREEN",
+      "url": "https://www.montagneparfums.com/fragrance/gingham-green-inspired-by-pdm-greenley",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "65208813aeccc37e9b216000",
+      "name": "IMAGE 45",
+      "url": "https://www.montagneparfums.com/fragrance/image-45-inspired-by-amouage-reflection-45",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "5d856a131d47f936912e17ff",
+      "name": "IRISH VERBENA",
+      "url": "https://www.montagneparfums.com/fragrance/irishverbena",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "622bf2426ad72e19537c6a06",
+      "name": "LONDON",
+      "url": "https://www.montagneparfums.com/fragrance/london",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "6748b5d7985e412c3947bb15",
+      "name": "LUVRS",
+      "url": "https://www.montagneparfums.com/fragrance/luvrs-inspired-by-louis-vuitton-lovers",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "6a63cf0bee0be1675472f544",
+      "name": "MOJAVE SPIRIT ABSOLU",
+      "url": "https://www.montagneparfums.com/fragrance/mojave-spirit-absolu-inspired-by-byredo-mojave-ghost-absolu",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "5f8221e6f8608f513c67cd61",
+      "name": "PHANTOM NOIR",
+      "url": "https://www.montagneparfums.com/fragrance/phantomnoir",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "60c1a783f1536f4d54c3f6b7",
+      "name": "PINEAPPLE INTENSE",
+      "url": "https://www.montagneparfums.com/fragrance/pineapple-intense",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "5c81fb2eeef1a1f6d6f2c936",
+      "name": "PINEAPPLE ROYALE",
+      "url": "https://www.montagneparfums.com/fragrance/pineappleroyale",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "5eb0c6ea0df63364acb3529d",
+      "name": "PURE WHITE ROSE (MONTAGNE ORIGINAL)",
+      "url": "https://www.montagneparfums.com/fragrance/pure-white-rose",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "6635519f61689a56db481873",
+      "name": "SUMMER SONG",
+      "url": "https://www.montagneparfums.com/fragrance/summer-song-inspired-by-louis-vuitton-sun-song",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "5e758c91435a8c5222e9e087",
+      "name": "TOBACCO NOIR",
+      "url": "https://www.montagneparfums.com/fragrance/tobacconoir",
+      "available": false,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
+    {
+      "id": "684c8d582427cd1f49ad47bd",
+      "name": "VICTORY OF BACCHUS",
+      "url": "https://www.montagneparfums.com/fragrance/victory-of-bacchus-inspired-by-argos-triumph-of-bacchus",
+      "available": true,
+      "at": "2026-12-19T00:53:31+00:00"
+    },
     {
       "id": "5d156a9ca50704000135822a",
       "name": "AMBRE MUSC",
